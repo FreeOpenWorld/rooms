@@ -17,6 +17,6 @@ A room that somebody maps today appears here after the next run, on the second d
 the run by hand: *Actions*, *Gather the rooms*, *Run workflow*.
 
     node --test test.mjs      # checks the reading, asks nobody
-    node gather.mjs out       # asks QLever and writes the folder `out` (some 100 MB in memory, a few minutes)
+    node gather.mjs out       # asks Postpass and writes the folder `out` (some minutes, about 1 GB of memory)
 
 The data are © OpenStreetMap contributors, under the ODbL 1.0. See `LICENCE.md`.

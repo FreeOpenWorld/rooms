@@ -6,6 +6,8 @@
 #   grow. GitHub Pages serves that branch. `last.json` on main says what the last run found.
 # - If the answer is too small, or a house that must be in it is missing, the run ends with an error before anything
 #   is written: the files of the month before stay up.
+# - First one small question is asked. If the server turns this machine away, a run by the calendar ends with an error,
+#   so that somebody hears of it; a run after a change of these files only says so.
 name: Gather the rooms
 on:
   schedule:
@@ -37,7 +39,12 @@ jobs:
           node --version
       - name: Check the reading
         run: node --test test.mjs
+      - name: Is this machine answered at all?
+        id: probe
+        run: |
+          if node gather.mjs --probe; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "ok=0" >> "$GITHUB_OUTPUT"; echo "::warning::The server did not answer this machine. The files of the last run stay up."; test "$GITHUB_EVENT_NAME" != schedule; fi
       - name: Ask, check, write
+        if: steps.probe.outputs.ok == '1'
         run: |
           node --max-old-space-size=6000 gather.mjs out
           cp LICENCE.md out/
@@ -45,12 +52,14 @@ jobs:
           du -sh out
           find out -type f | wc -l
       - name: Put the files up
+        if: steps.probe.outputs.ok == '1'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           mv out ../out
           (cd ../out && git init -q -b files . && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Rooms of $(date -u +%F)" && git push -q --force "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)" files)
       - name: Note what was found
+        if: steps.probe.outputs.ok == '1'
         run: |
           git add last.json
           git diff --cached --quiet && exit 0

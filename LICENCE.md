@@ -8,4 +8,4 @@ same licence.
 
 **The scripts** on the branch `main` may be used by anybody for anything, without warranty (MIT).
 
-The questions are answered by [QLever](https://qlever.dev) of the University of Freiburg.
+The questions are answered by [Postpass](https://github.com/woodpeck/postpass), a service of Geofabrik.
