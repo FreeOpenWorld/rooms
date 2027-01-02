@@ -38,7 +38,6 @@ only. None of the owners has a part in Open World or stands up for it.
 | Gipuzkoa, the years of its houses | [Gipuzkoako Foru Aldundia – Diputación Foral de Gipuzkoa](https://b5m.gipuzkoa.eus/inspire/download/buildings.xml) | CC BY-SA 4.0 |
 | Switzerland, the years of its houses | [Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister](https://www.housing-stat.ch/de/madd/public.html) | free to use with credit, also in trade |
 | Quebec, the years of its houses | [Ministère des Affaires municipales et de l’Habitation](https://www.donneesquebec.ca/recherche/dataset/roles-d-evaluation-fonciere-du-quebec) | CC BY 4.0 |
-| Pittsburgh and Allegheny County, the years of its homes | [Allegheny County, Office of Property Assessments, and the Western Pennsylvania Regional Data Center](https://data.wprdc.org/dataset/property-assessments) | CC0 |
 | Japan: Sapporo, Hiroshima, Kumamoto, Kitakyushu and some ninety more, the years of its houses | [PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism, made ready by Pacific Spatial Solutions](https://source.coop/pacificspatial/flateau) | CC BY 4.0 |
 
 **The scripts** on the branch `main` may be used by anybody for anything, without warranty (MIT).
