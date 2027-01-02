@@ -9,7 +9,7 @@ on:
         default: ''
   push:
     branches: [lists]
-    paths: [look.mjs]
+    paths: [lists.mjs, japan.py, only, .github/workflows/lists.yml]
 permissions:
   contents: write
 concurrency:
@@ -33,5 +33,22 @@ jobs:
           mkdir was
           if git fetch -q --depth 1 origin lists-files; then git archive FETCH_HEAD | tar x -C was; fi
           ls was
-      - name: Who answers this machine
-        run: node look.mjs
+      - name: Check the reading
+        run: node --test lists.test.mjs
+      - name: Japan
+        run: |
+          if [ -f was/lists/japan/index.json ] && [ "$(cat only 2>/dev/null)" != japan ]; then echo "Japan is there already"; exit 0; fi
+          python3 -m venv ../py && ../py/bin/pip install --quiet duckdb==1.4.1 && ../py/bin/python japan.py
+        continue-on-error: true
+      - name: Ask, check, write
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          [ -n "$ONLY" ] || ONLY=$(cat only 2>/dev/null || true)
+          node --max-old-space-size=12000 lists.mjs out "$ONLY"
+          du -sh out/lists/*
+          find out -type f | wc -l
+      - name: Put the files up
+        run: |
+          mv out ../out
+          (cd ../out && git init -q -b files . && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Lists of $(date -u +%F), on trial" && git push -q --force "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)" files:lists-files)
