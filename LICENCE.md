@@ -52,7 +52,7 @@ ODbL 1.0 only. None of the owners has a part in Open World or stands up for it.
 | Latvia, the years of its houses | [Valsts zemes dienests (State Land Service of Latvia)](https://data.gov.lv/dati/dataset/kadastra-informacijas-sistemas-atverti-telpiskie-dati) | CC BY 4.0 |
 | Bogotá, the years of its houses | [Unidad Administrativa Especial de Catastro Distrital](https://datosabiertos.bogota.gov.co/dataset/predios-bogota) | CC BY 4.0 |
 | Espoo, Vantaa and Kauniainen, the years of their houses | [Helsingin seudun ympäristöpalvelut HSY](https://www.hsy.fi/en/environmental-information/open-data/avoin-data---sivut/buildings-in-the-helsinki-metropolitan-area) | CC BY 4.0 |
-| Recife, the years of its houses | [Prefeitura do Recife](http://dados.recife.pe.gov.br/dataset/imposto-predial-e-territorial-urbano-iptu) | ODbL |
+| Recife, the years of its houses | [Prefeitura do Recife](https://dados.recife.pe.gov.br/dataset/imposto-predial-e-territorial-urbano-iptu) | ODbL |
 | Japan: Sapporo, Hiroshima, Kumamoto, Kitakyushu and some ninety more, the years of its houses | [PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism, made ready by Pacific Spatial Solutions](https://source.coop/pacificspatial/flateau) | CC BY 4.0 |
 
 **The scripts** on the branch `main` may be used by anybody for anything, without warranty (MIT).
