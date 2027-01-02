@@ -1,9 +1,15 @@
+# Gathers the lists of trees and houses that no page can ask by place, cuts them into squares and puts them beside the rooms.
+# On this branch it is on trial: the files go onto the branch `lists-files` and not to where the page reads them.
 name: Gather the lists
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Which lists, by their id, with commas between. Nothing: all'
+        default: ''
   push:
     branches: [lists]
-    paths: [lists.mjs, probe.mjs, .github/workflows/lists.yml]
+    paths: [lists.mjs, japan.py, .github/workflows/lists.yml]
 permissions:
   contents: write
 concurrency:
@@ -14,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - name: Fetch this commit
+      - name: Fetch this commit, and the files as they stand
         env:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
@@ -24,5 +30,25 @@ jobs:
           git remote add origin "https://x-access-token:$TOKEN@github.com/$REPO.git"
           git fetch -q --depth 1 origin "$SHA"
           git checkout -q FETCH_HEAD
-      - name: Who answers this machine
-        run: node probe.mjs
+          mkdir was
+          if git fetch -q --depth 1 origin lists-files; then git archive FETCH_HEAD | tar x -C was; fi
+          ls was
+      - name: Check the reading
+        run: node --test lists.test.mjs
+      - name: Japan
+        run: |
+          if [ -f was/lists/japan/index.json ] && [ "$(cat only 2>/dev/null)" != japan ]; then echo "Japan is there already"; exit 0; fi
+          python3 -m venv ../py && ../py/bin/pip install --quiet duckdb==1.4.1 && ../py/bin/python japan.py
+        continue-on-error: true
+      - name: Ask, check, write
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          [ -n "$ONLY" ] || ONLY=$(cat only 2>/dev/null || true)
+          node --max-old-space-size=12000 lists.mjs out "$ONLY"
+          du -sh out/lists/*
+          find out -type f | wc -l
+      - name: Put the files up
+        run: |
+          mv out ../out
+          (cd ../out && git init -q -b files . && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Lists of $(date -u +%F), on trial" && git push -q --force "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)" files:lists-files)
