@@ -1,0 +1,30 @@
+{
+ "v": 1,
+ "at": "2027-01-02",
+ "lists": {
+  "barcelona": {
+   "what": "trees",
+   "name": "Barcelona, its streets",
+   "of": "the fourth quarter of 2026",
+   "by": "Ajuntament de Barcelona",
+   "page": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 146334,
+   "squares": 39,
+   "bytes": 3315642
+  },
+  "cali": {
+   "what": "trees",
+   "name": "Cali",
+   "of": "the census of 2015",
+   "by": "Alcaldía de Santiago de Cali, Departamento Administrativo de Gestión del Medio Ambiente (DAGMA)",
+   "page": "https://datos.cali.gov.co/dataset/censo-arboreo-de-santiago-de-cali",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 281876,
+   "squares": 37,
+   "bytes": 6713318
+  }
+ }
+}
