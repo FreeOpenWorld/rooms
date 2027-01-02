@@ -9,7 +9,7 @@ on:
         default: ''
   push:
     branches: [lists]
-    paths: [lists.mjs, japan.py, .github/workflows/lists.yml]
+    paths: [lists.mjs, japan.py, only, .github/workflows/lists.yml]
 permissions:
   contents: write
 concurrency:
