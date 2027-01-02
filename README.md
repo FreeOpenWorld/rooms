@@ -43,7 +43,7 @@ A list that gives no answer, or much less than it should, keeps the files of the
     node lists.mjs out                # asks all of them and writes the folder `out/lists`
     node lists.mjs out linz,plzen     # asks these two; the others are taken over from the folder `was`
 
-If you are the owner of one of these lists and would rather not see it here, write to the address in
-[Open World's imprint](https://freeopenworld.github.io/OpenWorld/privacy.html), and it goes.
+If you are the owner of one of these lists and would rather not see it here, write to the address on
+[Open World's page on privacy](https://freeopenworld.github.io/OpenWorld/privacy.html), and it goes.
 
 The rooms are © OpenStreetMap contributors, under the ODbL 1.0. Each list stands under the licence of its owner. See `LICENCE.md`.
