@@ -3,10 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { Squares, table, things, shapes, sheet, grid, mercator, swiss, spot, middle, simple, named, latin, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
+import { Squares, table, things, shapes, sheet, grid, mercator, swiss, spot, middle, simple, named, latin, both, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
 
 const near = (a, b, d, say) => assert.ok(Math.abs(a - b) < d, `${say || ''} ${a} is not ${b}`);
 test('names and numbers as towns write them', () => {
+  assert.deepEqual(both('Tilia spec., Linde'), { latin: 'Tilia', name: 'Linde' }); assert.deepEqual(both('Aesculus hippocastanum, Rosskastanie'), { latin: 'Aesculus hippocastanum', name: 'Rosskastanie' }); assert.deepEqual(both('Pappel/Populus spec.'), { latin: 'Populus', name: 'Pappel' }); assert.deepEqual(both('Tilia cordata'), { latin: 'Tilia cordata' }); assert.deepEqual(both(''), { latin: '' });
   assert.equal(named('Oak, Bur'), 'Bur oak'); assert.equal(named('Maple: Norway'), 'Norway maple'); assert.equal(named('  LINDEN '), 'Linden'); assert.equal(named('NULL'), ''); assert.equal(named('Févier Skyline'), 'Févier Skyline'); assert.equal(named('クスノキ'), 'クスノキ');
   assert.equal(latin('GINKGO BILOBA'), 'Ginkgo biloba'); assert.equal(latin('Quercus sp.'), 'Quercus'); assert.equal(latin('-'), ''); assert.equal(num('12,50 m'), 12.5); assert.equal(num(''), 0); assert.equal(num('-3'), -3);
   assert.equal(year('2004-06-10T00:00:00'), 2004); assert.equal(year(1919), 1919); assert.equal(year('20190'), 0); assert.equal(year('0'), 0); assert.equal(year('2999'), 0);

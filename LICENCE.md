@@ -9,8 +9,8 @@ same licence.
 **The files with the lists** (the folder `lists` on the branch `files`, served at https://freeopenworld.github.io/rooms/lists/) belong
 to those who made the lists. Each stands under the licence its owner gave it, and whoever uses one names its owner. They were
 changed: cut into squares, the places brought to one and the same kind, the kinds of trees written alike, everything else left out.
-What comes from São Paulo and from Gipuzkoa may be passed on under CC BY-SA 4.0 only, what comes from Grenoble under the ODbL 1.0
-only. None of the owners has a part in Open World or stands up for it.
+What comes from São Paulo and from Gipuzkoa may be passed on under CC BY-SA 4.0 only, what comes from Grenoble and from Saint-Égrève under the
+ODbL 1.0 only. None of the owners has a part in Open World or stands up for it.
 
 | List | Whose | Licence |
 |---|---|---|
@@ -34,6 +34,15 @@ only. None of the owners has a part in Open World or stands up for it.
 | Strathcona County, trees | [Strathcona County](https://opendata-strathconacounty.hub.arcgis.com/) | Open Government Licence – Strathcona County |
 | Adelaide, trees | [City of Adelaide](https://data.sa.gov.au/data/dataset/street-trees) | CC BY |
 | Erlangen, trees | [Stadt Erlangen](https://www.govdata.de/suche/daten/baumkataster7ce62) | CC BY 4.0 |
+| Trebbin, trees | [Stadt Trebbin](https://www.govdata.de/suche/daten/baumkataster-stadt-trebbin) | dl-de/by-2-0 |
+| Beelitz, trees | [Stadt Beelitz](https://www.govdata.de/suche/daten/baumkataster-stadt-beelitz) | dl-de/by-2-0 |
+| Nuthetal, trees | [Gemeinde Nuthetal](https://www.govdata.de/suche/daten/baumkataster-gemeinde-nuthetal-wfs) | dl-de/by-2-0 |
+| Kloster Lehnin, trees | [Gemeinde Kloster Lehnin](https://www.govdata.de/suche/daten/baumkataster-gemeinde-kloster-lehnin) | dl-de/by-2-0 |
+| Neustadt (Dosse), trees | [Amt Neustadt (Dosse)](https://www.govdata.de/suche/daten/baumkataster-amt-neustadt-dosse-datensatz) | dl-de/by-2-0 |
+| Beetzseeheide, trees | [Amt Beetzsee](https://www.govdata.de/suche/daten/baumkataster-amt-beetsee-gemeinde-beetzseeheide) | dl-de/by-2-0 |
+| Fürstenwalde, trees | [Stadt Fürstenwalde/Spree](https://www.govdata.de/suche/daten/baumkataster-furstenwalde) | dl-de/by-2-0 |
+| Saint-Égrève, trees | [Ville de Saint-Egrève](https://www.data.gouv.fr/datasets/les-arbres-de-saint-egreve-1) | ODbL |
+| San José de Mayo, trees | [Intendencia de San José](https://catalogodatos.gub.uy/dataset/intendencia-san-jose-arbolado-san-jose) | Licencia de Datos Abiertos – Uruguay |
 | San Francisco, the years of its houses | [City and County of San Francisco, Office of the Assessor-Recorder](https://data.sf.gov/d/wv5m-vpq2) | PDDL |
 | Montréal, the years of its houses | [Ville de Montréal](https://donnees.montreal.ca/dataset/unites-evaluation-fonciere) | CC BY 4.0 |
 | Gipuzkoa, the years of its houses | [Gipuzkoako Foru Aldundia – Diputación Foral de Gipuzkoa](https://b5m.gipuzkoa.eus/inspire/download/buildings.xml) | CC BY-SA 4.0 |
@@ -41,6 +50,7 @@ only. None of the owners has a part in Open World or stands up for it.
 | Quebec, the years of its houses | [Ministère des Affaires municipales et de l’Habitation](https://www.donneesquebec.ca/recherche/dataset/roles-d-evaluation-fonciere-du-quebec) | CC BY 4.0 |
 | Latvia, the years of its houses | [Valsts zemes dienests (State Land Service of Latvia)](https://data.gov.lv/dati/dataset/kadastra-informacijas-sistemas-atverti-telpiskie-dati) | CC BY 4.0 |
 | Bogotá, the years of its houses | [Unidad Administrativa Especial de Catastro Distrital](https://datosabiertos.bogota.gov.co/dataset/predios-bogota) | CC BY 4.0 |
+| Espoo, Vantaa and Kauniainen, the years of their houses | [Helsingin seudun ympäristöpalvelut HSY](https://www.hsy.fi/en/environmental-information/open-data/avoin-data---sivut/buildings-in-the-helsinki-metropolitan-area) | CC BY 4.0 |
 | Japan: Sapporo, Hiroshima, Kumamoto, Kitakyushu and some ninety more, the years of its houses | [PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism, made ready by Pacific Spatial Solutions](https://source.coop/pacificspatial/flateau) | CC BY 4.0 |
 
 **The scripts** on the branch `main` may be used by anybody for anything, without warranty (MIT).
