@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { Squares, table, things, shapes, sheet, grid, mercator, simple, named, latin, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
+import { Squares, table, things, shapes, sheet, grid, mercator, swiss, spot, simple, named, latin, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
 
 const near = (a, b, d, say) => assert.ok(Math.abs(a - b) < d, `${say || ''} ${a} is not ${b}`);
 test('names and numbers as towns write them', () => {
@@ -26,6 +26,10 @@ test('metres of a grid become degrees', () => {
   const [a, b] = grid({ lon0: -73.5, k: 0.9999, E0: 304800 })(287967.933, 5043937.611); near(a, 45.535151, 1e-5, 'north'); near(b, -73.715515, 1e-5, 'east');
   const [c, d] = grid({ lon0: 121, k: 0.9999, E0: 250000 })(302404.92, 2777358.41); near(c, 25.1032, 2e-3, 'Shilin'); near(d, 121.5196, 2e-3, 'Shilin'); const [e, f] = mercator(15427858.1887, -4150952.5408); near(e, -34.9, 0.02); near(f, 138.59, 0.01);
   /* a grid that counts from a latitude of its own: Ireland’s, whose zero lies at 53.5 north, 8 west */ const ire = grid({ lon0: -8, lat0: 53.5, k: 0.99982, E0: 600000, N0: 750000 }); near(ire(600000, 750000)[0], 53.5, 1e-7); near(ire(600000, 750000)[1], -8, 1e-7); const [g, h] = ire(715830, 734697); near(g, 53.3498, 2e-4, 'the Spire in Dublin'); near(h, -6.2603, 3e-4, 'the Spire in Dublin');
+});
+test('the metres of Switzerland, and a point as a GeoPackage writes it', () => {
+  const [a, b] = swiss(2600000, 1200000); near(a, 46.95108, 2e-5, 'the old observatory of Bern, where the grid begins'); near(b, 7.43864, 2e-5, 'Bern'); const [c, d] = swiss(2500128.5, 1117907.9); near(c, 46.2055, 2e-3, 'Geneva'); near(d, 6.146, 3e-3, 'Geneva');
+  const point = (flags, rim, big) => { const g = Buffer.alloc(8 + rim + 21); g.write('GP', 0, 'latin1'); g[3] = flags; const at = 8 + rim; g[at] = big ? 0 : 1; if (big) { g.writeUInt32BE(1, at + 1); g.writeDoubleBE(-71.25, at + 5); g.writeDoubleBE(46.8, at + 13); } else { g.writeUInt32LE(1, at + 1); g.writeDoubleLE(-71.25, at + 5); g.writeDoubleLE(46.8, at + 13); } return new Uint8Array(g); }; assert.deepEqual(spot(point(1, 0)), [-71.25, 46.8]); assert.deepEqual(spot(point(3, 32)), [-71.25, 46.8]); assert.deepEqual(spot(point(0, 0, true)), [-71.25, 46.8]); assert.throws(() => spot(new Uint8Array(40)), /no point/);
 });
 test('outlines with their columns', () => {
   const ring = [[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]], body = Buffer.alloc(44 + 4 + 80); body.writeInt32LE(5, 0); body.writeInt32LE(1, 36); body.writeInt32LE(5, 40); ring.forEach((c, i) => { body.writeDoubleLE(c[0], 48 + i * 16); body.writeDoubleLE(c[1], 56 + i * 16); }); const rec = Buffer.alloc(8); rec.writeInt32BE(1, 0); rec.writeInt32BE(body.length / 2, 4); const shp = Buffer.concat([Buffer.alloc(100), rec, body]);
