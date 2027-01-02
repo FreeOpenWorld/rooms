@@ -9,7 +9,7 @@ same licence.
 **The files with the lists** (the folder `lists` on the branch `files`, served at https://freeopenworld.github.io/rooms/lists/) belong
 to those who made the lists. Each stands under the licence its owner gave it, and whoever uses one names its owner. They were
 changed: cut into squares, the places brought to one and the same kind, the kinds of trees written alike, everything else left out.
-What comes from São Paulo and from Gipuzkoa may be passed on under CC BY-SA 4.0 only, what comes from Grenoble, Saint-Égrève and Recife under the
+What comes from São Paulo, Gipuzkoa and Pereira may be passed on under CC BY-SA 4.0 only, what comes from Grenoble, Saint-Égrève and Recife under the
 ODbL 1.0 only. None of the owners has a part in Open World or stands up for it.
 
 | List | Whose | Licence |
@@ -43,6 +43,7 @@ ODbL 1.0 only. None of the owners has a part in Open World or stands up for it.
 | Fürstenwalde, trees | [Stadt Fürstenwalde/Spree](https://www.govdata.de/suche/daten/baumkataster-furstenwalde) | dl-de/by-2-0 |
 | Saint-Égrève, trees | [Ville de Saint-Egrève](https://www.data.gouv.fr/datasets/les-arbres-de-saint-egreve-1) | ODbL |
 | San José de Mayo, trees | [Intendencia de San José](https://catalogodatos.gub.uy/dataset/intendencia-san-jose-arbolado-san-jose) | Licencia de Datos Abiertos – Uruguay |
+| Pereira, trees | [Alcaldía de Pereira, Risaralda](https://www.datos.gov.co/d/re2w-tnph) | CC BY-SA 4.0 |
 | San Francisco, the years of its houses | [City and County of San Francisco, Office of the Assessor-Recorder](https://data.sf.gov/d/wv5m-vpq2) | PDDL |
 | Washington, the years of its houses | [District of Columbia, DC GIS](https://opendata.dc.gov) | CC BY 4.0 |
 | Montréal, the years of its houses | [Ville de Montréal](https://donnees.montreal.ca/dataset/unites-evaluation-fonciere) | CC BY 4.0 |
