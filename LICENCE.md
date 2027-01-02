@@ -53,6 +53,7 @@ ODbL 1.0 only. None of the owners has a part in Open World or stands up for it.
 | Bogotá, the years of its houses | [Unidad Administrativa Especial de Catastro Distrital](https://datosabiertos.bogota.gov.co/dataset/predios-bogota) | CC BY 4.0 |
 | Espoo, Vantaa and Kauniainen, the years of their houses | [Helsingin seudun ympäristöpalvelut HSY](https://www.hsy.fi/en/environmental-information/open-data/avoin-data---sivut/buildings-in-the-helsinki-metropolitan-area) | CC BY 4.0 |
 | Recife, the years of its houses | [Prefeitura do Recife](https://dados.recife.pe.gov.br/dataset/imposto-predial-e-territorial-urbano-iptu) | ODbL |
+| Fortaleza, the years of its houses | [Prefeitura Municipal de Fortaleza](https://dados.fortaleza.ce.gov.br/dataset/dados_abertos_iptu_cadastro_fiscal) | CC BY |
 | Japan: Sapporo, Hiroshima, Kumamoto, Kitakyushu and some ninety more, the years of its houses | [PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism, made ready by Pacific Spatial Solutions](https://source.coop/pacificspatial/flateau) | CC BY 4.0 |
 
 **The scripts** on the branch `main` may be used by anybody for anything, without warranty (MIT).
