@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { Squares, table, things, shapes, sheet, grid, mercator, simple, named, latin, num, year, X, Y, west, south, N, LISTS } from './lists.mjs';
+import { Squares, table, things, shapes, sheet, grid, mercator, simple, named, latin, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
 
 const near = (a, b, d, say) => assert.ok(Math.abs(a - b) < d, `${say || ''} ${a} is not ${b}`);
 test('names and numbers as towns write them', () => {
@@ -25,10 +25,12 @@ test('metres of a grid become degrees', () => {
   /* Place d’Armes in Montréal, which the city gives both ways; a tree in Taipei; the web’s own map */
   const [a, b] = grid({ lon0: -73.5, k: 0.9999, E0: 304800 })(287967.933, 5043937.611); near(a, 45.535151, 1e-5, 'north'); near(b, -73.715515, 1e-5, 'east');
   const [c, d] = grid({ lon0: 121, k: 0.9999, E0: 250000 })(302404.92, 2777358.41); near(c, 25.1032, 2e-3, 'Shilin'); near(d, 121.5196, 2e-3, 'Shilin'); const [e, f] = mercator(15427858.1887, -4150952.5408); near(e, -34.9, 0.02); near(f, 138.59, 0.01);
+  /* a grid that counts from a latitude of its own: Ireland’s, whose zero lies at 53.5 north, 8 west */ const ire = grid({ lon0: -8, lat0: 53.5, k: 0.99982, E0: 600000, N0: 750000 }); near(ire(600000, 750000)[0], 53.5, 1e-7); near(ire(600000, 750000)[1], -8, 1e-7); const [g, h] = ire(715830, 734697); near(g, 53.3498, 2e-4, 'the Spire in Dublin'); near(h, -6.2603, 3e-4, 'the Spire in Dublin');
 });
 test('outlines with their columns', () => {
   const ring = [[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]], body = Buffer.alloc(44 + 4 + 80); body.writeInt32LE(5, 0); body.writeInt32LE(1, 36); body.writeInt32LE(5, 40); ring.forEach((c, i) => { body.writeDoubleLE(c[0], 48 + i * 16); body.writeDoubleLE(c[1], 56 + i * 16); }); const rec = Buffer.alloc(8); rec.writeInt32BE(1, 0); rec.writeInt32BE(body.length / 2, 4); const shp = Buffer.concat([Buffer.alloc(100), rec, body]);
   const dbf = Buffer.alloc(32 + 32 + 1 + 1 + 6); dbf.writeUInt32LE(1, 4); dbf.writeUInt16LE(65, 8); dbf.writeUInt16LE(7, 10); dbf.write('ANNEE_CONS', 32, 'latin1'); dbf[48] = 6; dbf[64] = 13; dbf.write('   1953', 65, 'latin1'); const o = []; shapes(shp, dbf, (r, k) => o.push([r[0].length, k('ANNEE_CONS')])); assert.deepEqual(o, [[5, '1953']]);
+  const pt = Buffer.alloc(20); pt.writeInt32LE(1, 0); pt.writeDoubleLE(3, 4); pt.writeDoubleLE(4, 12); const r2 = Buffer.alloc(8); r2.writeInt32BE(1, 0); r2.writeInt32BE(10, 4); const p = []; shapes(Buffer.concat([Buffer.alloc(100), r2, pt]), dbf, (r, k) => p.push([r, k('ANNEE_CONS')])); assert.deepEqual(p, [[[[[3, 4]]], '1953']]); assert.throws(() => shapes(shp, dbf, (r, k) => k('X')), /only ANNEE_CONS/);
   const line = [[45.5, -73.6], [45.5, -73.5999], [45.5, -73.5998], [45.5001, -73.5998], [45.5001, -73.6], [45.5, -73.6]]; assert.equal(simple(line).length, 4, 'a corner on a straight line goes');
 });
 test('squares: where a tree stands comes back to ten centimetres; a lot stands in every square it touches', () => {
@@ -36,4 +38,5 @@ test('squares: where a tree stands comes back to ten centimetres; a lot stands i
   const [[k, q]] = s.files(), x = Math.floor(k / N), y = k % N; assert.deepEqual([x, y], [X(-73.715515), Y(45.535151)]); assert.deepEqual(q.k, [['Tilia', 'Linden']]); assert.equal(q.t.length, 12); near(south(y) + q.t[0] / 1e6, 45.535151, 1e-6); near(west(x) + q.t[1] / 1e6, -73.715515, 1e-6); assert.deepEqual(q.t.slice(2, 6), [0, 123, 120, 2004]); assert.deepEqual(q.t.slice(8), [0, 0, 0, 0]);
   const h = new Squares(), e = west(X(-73.6) + 1); assert.ok(h.lot([[45.5, e - 0.0001], [45.5, e + 0.0001], [45.5001, e + 0.0001], [45.5001, e - 0.0001]], 1900)); assert.equal(h.t.size, 2); assert.equal(h.n, 1); const f = h.files()[0][1].s[0]; assert.equal(f.length, 9); assert.ok(h.house(45.5, -73.6, 1900)); assert.ok(!h.house(45.5, -73.6, 0));
 });
+test('the fire of 1906', () => { assert.ok(within(FIRE, 37.7879, -122.4075), 'Union Square'); assert.ok(!within(FIRE, 37.7764, -122.4327), 'Alamo Square'); assert.ok(!within(FIRE, 37.7599, -122.4268), 'Mission Dolores Park'); });
 test('every list says whose it is and under which licence, and none has a name that is no folder', () => { const ids = new Set(); for (const L of LISTS) { assert.match(L.id, /^[a-z]+$/); assert.ok(!ids.has(L.id)); ids.add(L.id); assert.ok(['trees', 'years'].includes(L.what)); for (const k of ['name', 'by', 'licence']) assert.ok(L[k], L.id + ' ' + k); assert.match(L.page, /^https:\/\//); assert.ok(L.least > 0); } });
