@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { gunzipSync } from 'node:zlib';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { READ, trim } from './given.mjs';
 import { Squares, table, things, shapes, sheet, grid, mercator, simple, named, latin, num, year, X, Y, west, south, N, LISTS, FIRE, within } from './lists.mjs';
 
 const near = (a, b, d, say) => assert.ok(Math.abs(a - b) < d, `${say || ''} ${a} is not ${b}`);
@@ -41,3 +43,9 @@ test('squares: where a tree stands comes back to ten centimetres; a lot stands i
 test('names in Latin for three towns', async () => { const { JAPANESE, CHINESE, FINNISH } = await import('./names.mjs'); assert.equal(JAPANESE.get('ケヤキ'), 'Zelkova serrata'); assert.equal(CHINESE.get('榕樹'), 'Ficus microcarpa'); assert.equal(FINNISH.get('kuusi'), 'Picea'); for (const m of [JAPANESE, CHINESE, FINNISH]) for (const [k, v] of m) assert.match(v, /^[A-Z][a-z]+(?: × [a-z]+| [a-z]+)?$/, k + ' ' + v); });
 test('the fire of 1906', () => { assert.ok(within(FIRE, 37.7879, -122.4075), 'Union Square'); assert.ok(!within(FIRE, 37.7764, -122.4327), 'Alamo Square'); assert.ok(!within(FIRE, 37.7599, -122.4268), 'Mission Dolores Park'); });
 test('every list says whose it is and under which licence, and none has a name that is no folder', () => { const ids = new Set(); for (const L of LISTS) { assert.match(L.id, /^[a-z]+$/); assert.ok(!ids.has(L.id)); ids.add(L.id); assert.ok(['trees', 'years'].includes(L.what)); for (const k of ['name', 'by', 'licence']) assert.ok(L[k], L.id + ' ' + k); assert.match(L.page, /^https:\/\//); assert.ok(L.least > 0); } });
+test('lists fetched by hand: only what is needed is kept, and a place in metres of Colombia’s grid comes out in the right street', () => {
+  const b = trim('barcelona', Buffer.from('codi,latitud,longitud,tipus_element,adreca,cat_nom_cientific,cat_nom_castella,cat_nom_catala,categoria_arbrat,data_plantacio\n1,41.4378722,2.1651098,ARBRE VIARI,"Pg Fabra i Puig, 423",Pinus pinea,Pino piñonero,Pi pinyoner; pi pinyer,EXEMPLAR,\n2,41.4,2.17,PALMERA VIARI,x,Phoenix dactylifera,-,Palmera datilera; datiler,SEGONA,2011-02-03\n3,41.5,2.18,ARBRE VIARI,x,Tipuana tipu,Palo rosa; tipa blanca,,PRIMERA,0013-01-01\n')); assert.equal(b, 'la,lo,palm,size,y,latin,name\n41.400000,2.170000,1,2,2011,Phoenix dactylifera,Palmera datilera\n41.437872,2.165110,,4,,Pinus pinea,Pino piñonero\n41.500000,2.180000,,1,,Tipuana tipu,Palo rosa\n');
+  const row = (k, v, h, pap, dap, n, e, o = '') => [k, k, v, pap, dap, h, n, e, 'Sano', o].join(';'), c = trim('cali', Buffer.from(['nombre_comun;nombre_cientifico;vegetacion;pap;DAP;altura_arbol;Norte;Este;vitalidad;OBSERVACION', row('Mango', 'Arbol', '6', '0,74', '0,24', '873686,46', '1057642,84'), row('Almendro', 'Arbol', '1,7', '0', '0,05', '872364,63', '1061900,18'), row('Croto', 'Planta arbustiva', '2', '0', '0,05', '873000', '1058000'), row('Guayacan', 'Arbol', '9', '1', '0,3', '873000', '1058000', 'Talado con evidencia'), row('Sin Identificar', 'Palma', '3', '0', '0', '1000000', '1000000')].join('\r\n'), 'latin1')).split('\n');
+  assert.equal(c.length, 5); assert.equal(c[1], '4.596200,-77.077508,30,,,'); assert.match(c[2], /^3\.4417\d+,-76\.5204\d+,17,16,Almendro,Almendro$/); assert.match(c[3], /,60,74,Mango,Mango$/); near(+c[2].split(',')[0], 3.441799, 2e-6, 'the middle of the town’s own grid'); near(+c[2].split(',')[1], -76.52046, 2e-6, 'the middle of the town’s own grid');
+});
+test('the lists fetched by hand are there, and hold nothing but places, kinds, sizes and years', () => { for (const [id, L] of Object.entries(READ)) { const t = gunzipSync(readFileSync(new URL(`given/${id}.csv.gz`, import.meta.url))).toString(); assert.equal(t.slice(0, t.indexOf('\n')), L.cols.join(',')); assert.ok(LISTS.some(l => l.id === id && l.rare)); } });

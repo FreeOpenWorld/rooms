@@ -9,6 +9,8 @@ same licence.
 **The files with the lists** (the folder `lists` on the branch `files`, served at https://freeopenworld.github.io/rooms/lists/) belong
 to those who made the lists. Each stands under the licence its owner gave it, and whoever uses one names its owner. They were
 changed: cut into squares, the places brought to one and the same kind, the kinds of trees written alike, everything else left out.
+The same goes for what lies in the folder `given` on the branch `main`: the lists of Barcelona and Cali, as they were fetched by hand,
+without the streets, numbers and remarks that stand in them.
 What comes from São Paulo and from Gipuzkoa may be passed on under CC BY-SA 4.0 only, what comes from Grenoble under the ODbL 1.0
 only. None of the owners has a part in Open World or stands up for it.
 
@@ -33,6 +35,8 @@ only. None of the owners has a part in Open World or stands up for it.
 | Turku, trees | [Turun kaupunki (City of Turku)](https://avoindata.suomi.fi/data/fi/dataset/turun-puut) | CC BY 4.0 |
 | Strathcona County, trees | [Strathcona County](https://opendata-strathconacounty.hub.arcgis.com/) | Open Government Licence – Strathcona County |
 | Adelaide, trees | [City of Adelaide](https://data.sa.gov.au/data/dataset/street-trees) | CC BY |
+| Barcelona, the trees of its streets, the list of the fourth quarter of 2026 | [Ajuntament de Barcelona](https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari) | CC BY 4.0 |
+| Cali, trees, the census of 2015 | [Alcaldía de Santiago de Cali, Departamento Administrativo de Gestión del Medio Ambiente (DAGMA)](https://datos.cali.gov.co/dataset/censo-arboreo-de-santiago-de-cali) | CC BY |
 | San Francisco, the years of its houses | [City and County of San Francisco, Office of the Assessor-Recorder](https://data.sf.gov/d/wv5m-vpq2) | PDDL |
 | Montréal, the years of its houses | [Ville de Montréal](https://donnees.montreal.ca/dataset/unites-evaluation-fonciere) | CC BY 4.0 |
 | Gipuzkoa, the years of its houses | [Gipuzkoako Foru Aldundia – Diputación Foral de Gipuzkoa](https://b5m.gipuzkoa.eus/inspire/download/buildings.xml) | CC BY-SA 4.0 |

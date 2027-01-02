@@ -21,6 +21,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { gunzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { CHINESE, FINNISH, JAPANESE } from './names.mjs';
 
@@ -104,11 +105,13 @@ export const simple = (ring, m = 0.5) => { const k = Math.cos(ring[0][0] * R) * 
      id, what     trees or years
      name         the town or the country
      by, page     whose list it is, in the words its owner asks for, and where it is laid out
+     of           of what time the list is, where it is not simply today's
      licence      as its own page names it
      least        fewer than this are a fault of the asking
      rare         fetched only when that is asked for: it hardly ever changes
      from(s)      fetches it and puts everything into the squares s                                                          */
 const ckan = async (site, id) => (await json(`${site}/api/3/action/package_show?id=${id}`)).result.resources, file = (l, re) => { const r = l.find(q => re.test(q.url)); if (!r) throw new Error('no file like ' + re); return r.url; };
+const given = async (id, each) => table(text(gunzipSync(await readFile(new URL(`given/${id}.csv.gz`, import.meta.url)))), each);
 export const LISTS = [
   { id: 'montreal', what: 'trees', name: 'Montréal', by: 'Ville de Montréal', page: 'https://donnees.montreal.ca/dataset/arbres', licence: 'CC BY 4.0', least: 250000, from: async s => { const l = await ckan('https://donnees.montreal.ca', 'arbres');
     table(text(await get(file(l, /arbres-publics\.csv$/))), r => s.tree({ la: r('Latitude'), lo: r('Longitude'), latin: latin(r('Essence_latin')), name: named(r('Essence_ang')), g: round(r('DHP')), y: year(r('Date_Plantation')) }));
@@ -148,6 +151,10 @@ export const LISTS = [
   { id: 'strathcona', what: 'trees', name: 'Strathcona County', by: 'Strathcona County', page: 'https://opendata-strathconacounty.hub.arcgis.com/', licence: 'Open Government Licence – Strathcona County', least: 25000, from: async s => { const ask = (q, ms = 240000) => json('https://utility.arcgis.com/usrsvcs/servers/a8b33727b0e541579e123c6c9e28f3aa/rest/services/Hosted/Trees/FeatureServer/0/query?' + new URLSearchParams({ where: '1=1', f: 'json', ...q }), { ms }), n = (await ask({ returnCountOnly: true })).count, todo = Array.from({ length: Math.ceil(n / 1000) }, (_, i) => i * 1000);
     await Promise.all([1, 2, 3].map(async () => { for (let i; (i = todo.shift()) !== undefined; ) { const j = await ask({ outFields: 'species,diam_cm,height_ft,longitude,latitude', returnGeometry: false, orderByFields: 'objectid', resultOffset: i, resultRecordCount: 1000 }); if (!j.features) throw new Error(JSON.stringify(j.error || j).slice(0, 200)); for (const { attributes: p } of j.features) s.tree({ la: p.latitude, lo: p.longitude, name: named(p.species), h: num(p.height_ft) * 0.3048, g: round(p.diam_cm) }); } })); } },
   { id: 'adelaide', what: 'trees', name: 'Adelaide', by: 'City of Adelaide', page: 'https://data.sa.gov.au/data/dataset/street-trees', licence: 'CC BY', least: 4000, from: async s => table(text(await get('https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Street_Trees/Street_Trees.csv')), r => { const m = /POINT \((\S+) (\S+)\)/.exec(r('Geometry')), c = /(\d+)m - (\d+)m/.exec(r('Circum (Inspection)')); if (m) { const [la, lo] = mercator(+m[1], +m[2]); s.tree({ la, lo, latin: latin(r('Species Name (Inspection)').toUpperCase()), name: named(r('Common Name (Inspection)')), h: num(r('Height (Inspection)')), g: c ? (+c[1] + +c[2]) / 2 : 0 }); } }) },
+  /* Two towns hand their list to a person at a browser only and turn every machine away. Each was fetched by hand, given.mjs took out what is needed, and that lies in the folder “given”. They are read again only when asked for.
+     Barcelona says of a tree in which of four classes its trunk is, and of a palm how high its trunk is */
+  { id: 'barcelona', what: 'trees', rare: true, name: 'Barcelona, its streets', of: 'the fourth quarter of 2026', by: 'Ajuntament de Barcelona', page: 'https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari', licence: 'CC BY 4.0', least: 130000, from: async s => given('barcelona', r => { const k = +r('size'), palm = r('palm'); s.tree({ la: r('la') || NaN, lo: r('lo') || NaN, latin: r('latin'), name: r('name'), y: year(r('y')), high: palm && k < 4 ? ['', 'trunk up to 3 m', 'trunk of 3 to 8 m', 'trunk over 8 m'][k] : '', h: palm ? [0, 3.5, 7, 12, 0][k] : 0, g: palm ? 0 : [0, 0.3, 0.6, 1, 1.5][k] }); }) },
+  { id: 'cali', what: 'trees', rare: true, name: 'Cali', of: 'the census of 2015', by: 'Alcaldía de Santiago de Cali, Departamento Administrativo de Gestión del Medio Ambiente (DAGMA)', page: 'https://datos.cali.gov.co/dataset/censo-arboreo-de-santiago-de-cali', licence: 'CC BY', least: 250000, from: async s => given('cali', r => s.tree({ la: r('la') || NaN, lo: r('lo') || NaN, latin: r('latin'), name: r('name'), h: num(r('h')) / 10, g: num(r('g')) / 100 })) },
 
   /* the assessor's roll: one line for each flat, and all flats of a house at one spot. The commonest year of a spot is taken, and of two the older */
   { id: 'sanfrancisco', what: 'years', name: 'San Francisco', by: 'City and County of San Francisco, Office of the Assessor-Recorder', page: 'https://data.sf.gov/d/wv5m-vpq2', licence: 'PDDL', least: 90000, from: async s => { const at = new Map(), U = 'https://data.sfgov.org/resource/wv5m-vpq2', last = (await json(U + '.json?$select=max(closed_roll_year)%20as%20y'))[0].y; table(text(await get(`${U}.csv?` + new URLSearchParams({ $select: 'year_property_built,the_geom', $where: `closed_roll_year='${last}'`, $limit: 2000000 }))), r => { const y = year(r('year_property_built')), m = /(-?[\d.]+) (-?[\d.]+)/.exec(r('the_geom')); if (!y || !m || y < 1840) return; const k = m[0]; let q = at.get(k); if (!q) at.set(k, (q = new Map())); q.set(y, (q.get(y) || 0) + 1); }); for (const [k, q] of at) { const [lo, la] = k.split(' ').map(Number), y = [...q].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0]; if (y !== 1900 || !within(FIRE, la, lo)) s.house(la, lo, y); } } },

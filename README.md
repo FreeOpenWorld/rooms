@@ -39,9 +39,14 @@ price. Lists of owners who have not said in so many words that anybody may use t
 
 A list that gives no answer, or much less than it should, keeps the files of the last time.
 
+Barcelona and Cali hand their lists to a person at a browser only and turn every machine away. Those two are fetched by hand.
+`given.mjs` takes out of them what is needed and puts it into the folder `given`, and that is what `lists.mjs` reads. How old each
+is stands in `of` in its `index.json`.
+
     node --test lists.test.mjs        # checks the reading, asks nobody
     node lists.mjs out                # asks all of them and writes the folder `out/lists`
     node lists.mjs out linz,plzen     # asks these two; the others are taken over from the folder `was`
+    node given.mjs barcelona new.csv  # takes a new list of Barcelona in; then start the run by hand with `only`: barcelona
 
 If you are the owner of one of these lists and would rather not see it here, write to the address on
 [Open World's page on privacy](https://freeopenworld.github.io/OpenWorld/privacy.html), and it goes.

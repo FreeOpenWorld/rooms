@@ -6,7 +6,8 @@
 #   puts its own part into it, and never do both run at the same time (`concurrency`).
 # - A list that gives no answer, or much less than it should, keeps the files of the last time, and the run says so.
 # - Japan's list is six gigabytes at its source and hardly ever changes. It is read only when it is not there yet, or
-#   when the run is started by hand for it alone (`only`: japan).
+#   when the run is started by hand for it alone (`only`: japan). The lists in the folder `given`, which were fetched by
+#   hand, are treated alike.
 name: Gather the lists
 on:
   schedule:
