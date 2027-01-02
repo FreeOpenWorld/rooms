@@ -1,5 +1,6 @@
 # Gathers the lists of trees and houses that no page can ask by place, cuts them into squares and puts them beside the rooms.
 # On this branch it is on trial: the files go onto the branch `lists-files` and not to where the page reads them.
+# If a file `probe.mjs` stands here, only that is run: to look into a file or to ask a server that answers GitHub's machine. What it prints stands in the log. Take it away again afterwards.
 name: Gather the lists
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ on:
         default: ''
   push:
     branches: [lists]
-    paths: [lists.mjs, japan.py, only, .github/workflows/lists.yml]
+    paths: [lists.mjs, japan.py, only, probe.mjs, .github/workflows/lists.yml]
 permissions:
   contents: write
 concurrency:
@@ -33,14 +34,21 @@ jobs:
           mkdir was
           if git fetch -q --depth 1 origin lists-files; then git archive FETCH_HEAD | tar x -C was; fi
           ls was
+      - name: Look first
+        id: look
+        run: |
+          if [ -f probe.mjs ]; then echo "only=1" >> "$GITHUB_OUTPUT"; node --max-old-space-size=12000 probe.mjs; fi
       - name: Check the reading
+        if: steps.look.outputs.only != '1'
         run: node --test lists.test.mjs
       - name: Japan
+        if: steps.look.outputs.only != '1'
         run: |
           if [ -f was/lists/japan/index.json ] && [ "$(cat only 2>/dev/null)" != japan ]; then echo "Japan is there already"; exit 0; fi
           python3 -m venv ../py && ../py/bin/pip install --quiet duckdb==1.4.1 && ../py/bin/python japan.py
         continue-on-error: true
       - name: Ask, check, write
+        if: steps.look.outputs.only != '1'
         env:
           ONLY: ${{ inputs.only }}
         run: |
@@ -49,6 +57,7 @@ jobs:
           du -sh out/lists/*
           find out -type f | wc -l
       - name: Put the files up
+        if: steps.look.outputs.only != '1'
         run: |
           mv out ../out
           (cd ../out && git init -q -b files . && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Lists of $(date -u +%F), on trial" && git push -q --force "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)" files:lists-files)
