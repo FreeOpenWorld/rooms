@@ -1,9 +1,43 @@
-/* asks each address for its first lines: node probe.mjs */
-import { execSync } from 'node:child_process'; import { writeFileSync } from 'node:fs';
-const get = async u => { const r = await fetch(u, { headers: { 'User-Agent': 'OpenWorld/1.0 (https://github.com/FreeOpenWorld)' }, signal: AbortSignal.timeout(120000) }); return [r, Buffer.from(await r.arrayBuffer())]; };
-try { const [r, b] = await get('https://data.linz.gv.at/katalog/umwelt/baumkataster/'); console.log('LINZ', [...new Set([...b.toString().matchAll(/href="([^"]+)"/g)].map(m => m[1]))].join(' ').slice(0, 900)); for (const y of [2026, 2025, 2024]) { const [q, c] = await get(`https://data.linz.gv.at/katalog/umwelt/baumkataster/${y}/`); console.log('LINZ', y, q.status, [...new Set([...c.toString().matchAll(/href="([^"]+\.csv[^"]*)"/gi)].map(m => m[1]))].join(' ')); } const [z] = await get('https://data.linz.gv.at/katalog/umwelt/baumkataster/Baumkataster.csv'); console.log('LINZ plain', z.status, z.headers.get('content-length'), z.headers.get('last-modified')); } catch (e) { console.log('LINZ', e.message); }
-try { const [r, b] = await get('https://opendata.plzen.eu/public/opendata/download-file/408'); writeFileSync('p.zip', b); console.log('PLZEN', b.length, execSync('unzip -l p.zip; unzip -p p.zip | head -c 1500 | iconv -f utf8 -t utf8 -c').toString()); } catch (e) { console.log('PLZEN', e.message); }
-try { const [r, b] = await get('https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal:arvore&count=4000&startIndex=300000&outputFormat=application/json&srsName=EPSG:4326'); const j = JSON.parse(b.toString()); console.log('SAMPA', j.numberMatched, j.features.length, JSON.stringify(j.features.filter(f => f.properties.dc_especie || f.properties.nm_vulgar_especie).slice(0, 3).map(f => [f.geometry, f.properties])).slice(0, 1800)); } catch (e) { console.log('SAMPA', e.message); }
-try { const [r, b] = await get('https://data.sfgov.org/resource/wv5m-vpq2.json?$limit=3&$where=closed_roll_year=2025%20and%20year_property_built%20%3E%201800&$select=year_property_built,the_geom,parcel_number,property_location'); console.log('SF', b.toString().slice(0, 700)); const [q, c] = await get('https://data.sfgov.org/resource/wv5m-vpq2.json?$select=count(*)&$where=closed_roll_year=2025'); console.log('SF', c.toString()); } catch (e) { console.log('SF', e.message); }
-try { const [r, b] = await get('https://data.wprdc.org/datastore/dump/1515a93c-73e3-4425-9b35-1cd11b2196da'); const l = b.toString().split('\n'); console.log('PITT', b.length, l.length, l[0].slice(-300), '\n', l[5], '\n', l[5000]); } catch (e) { console.log('PITT', e.message); }
-try { const [r, b] = await get('https://data.edmonton.ca/resource/eecg-fc54.json?$select=count(*)'); console.log('EDM', b.toString()); } catch (e) { console.log('EDM', e.message); }
+/* who answers this machine, and with what: node probe.mjs */
+const UA = { 'User-Agent': 'OpenWorld/1.0 (https://github.com/FreeOpenWorld)' };
+const head = async (n, u, o = {}) => { const t0 = Date.now(); try { const r = await fetch(u, { headers: { Range: 'bytes=0-' + (o.n || 1500), ...(o.plain ? {} : UA) }, signal: AbortSignal.timeout(o.ms || 30000), redirect: 'follow' }); const rd = r.body.getReader(), c = []; let k = 0; while (k < (o.n || 1500)) { const { done, value } = await rd.read(); if (done) break; c.push(value); k += value.length; } rd.cancel().catch(() => 0); console.log(`## ${n}: ${r.status} ${r.headers.get('content-type')} ${r.headers.get('content-range') || r.headers.get('content-length') || ''} ${Date.now() - t0} ms ${r.headers.get('last-modified') || ''} ${r.url === u ? '' : '-> ' + r.url.slice(0, 200)}`); if (!o.quiet) console.log(new TextDecoder().decode(Buffer.concat(c)).slice(0, o.n || 1500).replace(/\s+/g, ' ')); } catch (e) { console.log(`## ${n}: ${e.message} ${(e.cause && e.cause.code) || ''} ${Date.now() - t0} ms`); } };
+const json = async (u, ms = 60000) => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(ms) }); return r.json(); };
+const ckan = async (n, u, q = {}) => { try { const j = await json(u), l = j.result.results || (Array.isArray(j.result) ? j.result : [j.result]); console.log(`## ${n}: ${l.length} of ${j.result.count ?? l.length}`); for (const d of l.slice(0, q.n || 12)) console.log('*', d.title && typeof d.title === 'object' ? Object.values(d.title)[0] : d.title, '|', d.license_id || d.license_title, '|', d.metadata_modified, '|', (d.resources || []).slice(0, q.r || 8).map(r => `${r.format} ${typeof r.name === 'object' ? Object.values(r.name)[0] : r.name} ${r.url} ${r.size || ''}`).join(' ; ')); } catch (e) { console.log(`## ${n}: ${e.message}`); } };
+const udata = async (n, u) => { try { const j = await json(u); console.log(`## ${n}: ${j.total}`); for (const d of (j.data || [j]).slice(0, 8)) console.log('*', d.title, '|', d.license, '|', d.organization && d.organization.name, '|', (d.resources || []).slice(0, 12).map(r => `${r.format} ${r.title} ${r.url} ${r.filesize || ''} ${r.last_modified}`).join(' ; ')); } catch (e) { console.log(`## ${n}: ${e.message}`); } };
+console.log('-----BEGIN');
+await head('spain minhap atom', 'https://www.catastro.minhap.es/INSPIRE/buildings/08/ES.SDGC.bu.atom_08.xml');
+await head('spain minhap http', 'http://www.catastro.minhap.es/INSPIRE/buildings/ES.SDGC.bu.atom.xml');
+await head('spain meh', 'https://www.catastro.meh.es/INSPIRE/buildings/08/ES.SDGC.bu.atom_08.xml');
+await head('spain wfs', 'https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=wfs&version=2.0.0&request=GetCapabilities');
+await head('eubucco api', 'https://api.eubucco.com/v0.1/countries', { n: 3000 });
+await head('eubucco api2', 'https://api.eubucco.com/v1/openapi.json', { n: 3000 });
+await head('eubucco site', 'https://eubucco.com/data/', { n: 200 });
+await head('zenodo esp', 'https://zenodo.org/records/6524781/files/v0_1-ESP.zip?download=1', { quiet: true });
+await head('sourcecoop', 'https://data.source.coop/abry-tudelft/eubucco/', { n: 1500 });
+await udata('grenoble', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20grenoble&page_size=6');
+await udata('metz', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20metz&page_size=6');
+await udata('bayonne', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20bayonne&page_size=6');
+await udata('agen', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20agen&page_size=6');
+await udata('nevers', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20nevers&page_size=6');
+await udata('orleans', 'https://www.data.gouv.fr/api/1/datasets/?q=arbres%20orl%C3%A9ans&page_size=6');
+await udata('luxembourg', 'https://data.public.lu/api/1/datasets/?q=arbres&page_size=8');
+await udata('luxembourg2', 'https://data.public.lu/api/1/datasets/?q=baum%20lidar&page_size=8');
+await head('innsbruck', 'https://t.gemeindecloud.at/s/HEmoMAWqFdC4fpQ');
+await ckan('leeds', 'https://datamillnorth.org/api/action/package_search?q=trees&rows=5');
+await ckan('florence', 'https://www.dati.gov.it/opendata/api/3/action/package_search?q=alberi%20firenze&rows=12');
+await ckan('padua', 'https://www.dati.gov.it/opendata/api/3/action/package_search?q=alberi%20padova&rows=6');
+await ckan('adelaide', 'https://data.sa.gov.au/data/api/3/action/package_search?q=street%20trees&rows=8');
+await ckan('tokyo', 'https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E8%A1%97%E8%B7%AF%E6%A8%B9&rows=10');
+await ckan('taipei', 'https://data.gov.tw/api/v2/rest/datastore/');
+await head('taipei tree', 'https://tppkl.blob.core.windows.net/blobfs/TaipeiTree.xml');
+await ckan('pune', 'https://data.opencity.in/api/3/action/package_search?q=tree%20census&rows=10');
+await ckan('montreal roll', 'https://donnees.montreal.ca/api/3/action/package_show?id=unites-evaluation-fonciere');
+await ckan('montreal trees', 'https://donnees.montreal.ca/api/3/action/package_show?id=arbres');
+await ckan('regina', 'https://openregina.ca/api/3/action/package_search?q=tree&rows=5');
+await head('barcelona plain', 'https://opendata-ajuntament.barcelona.cat/data/dataset/27b3f8a7-e536-4eea-b025-ce094817b2bd/resource/23124fd5-521f-40f8-85b8-efb1e71c2ec8/download', { plain: true });
+await head('sampa named', 'https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal:arvore&count=3&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=nm_vulgar_especie%20IS%20NOT%20NULL', { n: 2500, ms: 90000 });
+await head('sampa hits', 'https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal:arvore&resultType=hits&CQL_FILTER=dc_especie%20IS%20NOT%20NULL', { ms: 90000 });
+await head('sf', 'https://data.sfgov.org/resource/wv5m-vpq2.json?$limit=3&$where=closed_roll_year=%272025%27%20and%20year_property_built%3E%271800%27&$select=year_property_built,the_geom,parcel_number,property_location');
+await head('zurich trees', 'https://data.stadt-zuerich.ch/api/3/action/package_show?id=geo_baumkataster', { n: 3000 });
+await head('wuppertal', 'https://www.offenedaten-wuppertal.de/dataset/wohngebaeude-nach-baujahr', { n: 800 });
+console.log('-----END');
