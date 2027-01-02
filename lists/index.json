@@ -1,0 +1,386 @@
+{
+ "v": 1,
+ "at": "2027-01-02",
+ "lists": {
+  "montreal": {
+   "what": "trees",
+   "name": "Montréal",
+   "by": "Ville de Montréal",
+   "page": "https://donnees.montreal.ca/dataset/arbres",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 347733
+  },
+  "edmonton": {
+   "what": "trees",
+   "name": "Edmonton",
+   "by": "City of Edmonton",
+   "page": "https://data.edmonton.ca/d/eecg-fc54",
+   "licence": "Open Government Licence – City of Edmonton",
+   "at": "2027-01-02",
+   "n": 495739
+  },
+  "saopaulo": {
+   "what": "trees",
+   "name": "São Paulo",
+   "by": "Prefeitura de São Paulo, GeoSampa",
+   "page": "https://geosampa.prefeitura.sp.gov.br",
+   "licence": "CC BY-SA 4.0",
+   "at": "2027-01-02",
+   "n": 652976
+  },
+  "buenosaires": {
+   "what": "trees",
+   "name": "Buenos Aires",
+   "by": "Gobierno de la Ciudad de Buenos Aires",
+   "page": "https://data.buenosaires.gob.ar/dataset/arbolado-publico-lineal",
+   "licence": "CC BY 2.5 AR",
+   "at": "2027-01-02",
+   "n": 406340
+  },
+  "pittsburgh": {
+   "what": "trees",
+   "name": "Pittsburgh",
+   "by": "City of Pittsburgh",
+   "page": "https://data.wprdc.org/dataset/city-trees",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 40187
+  },
+  "belfast": {
+   "what": "trees",
+   "name": "Belfast",
+   "by": "Belfast City Council",
+   "page": "https://www.opendatani.gov.uk/dataset/belfast-trees",
+   "licence": "Open Government Licence 3.0",
+   "at": "2027-01-02",
+   "n": 56521
+  },
+  "linz": {
+   "what": "trees",
+   "name": "Linz",
+   "by": "Stadt Linz",
+   "page": "https://data.linz.gv.at/katalog/umwelt/baumkataster/",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 27004
+  },
+  "plzen": {
+   "what": "trees",
+   "name": "Plzeň",
+   "by": "Statutární město Plzeň",
+   "page": "https://opendata.plzen.eu/public/opendata/dataset/163",
+   "licence": "free of any rights, by its own word",
+   "at": "2027-01-02",
+   "n": 46986
+  },
+  "tokyo": {
+   "what": "trees",
+   "name": "Tokyo",
+   "by": "Tokyo Metropolitan Government, Bureau of Construction (東京都建設局)",
+   "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000014d2000000029",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 228058
+  },
+  "taipei": {
+   "what": "trees",
+   "name": "Taipei",
+   "by": "Parks and Street Lights Office, Taipei City Government (臺北市政府工務局公園路燈工程管理處)",
+   "page": "https://data.gov.tw/dataset/128274",
+   "licence": "Open Government Data License, Taiwan, version 1.0",
+   "at": "2027-01-02",
+   "n": 89509
+  },
+  "szczecin": {
+   "what": "trees",
+   "name": "Szczecin",
+   "by": "Gmina Miasto Szczecin",
+   "page": "https://dane.gov.pl/en/dataset/3164",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 45541
+  },
+  "grenoble": {
+   "what": "trees",
+   "name": "Grenoble",
+   "by": "Ville de Grenoble",
+   "page": "https://www.data.gouv.fr/datasets/arbres-grenoble",
+   "licence": "ODbL",
+   "at": "2027-01-02",
+   "n": 31669
+  },
+  "bayonne": {
+   "what": "trees",
+   "name": "Bayonne",
+   "by": "Ville de Bayonne",
+   "page": "https://www.data.gouv.fr/datasets/arbres-dalignement-bayonne-1",
+   "licence": "Licence Ouverte 2.0",
+   "at": "2027-01-02",
+   "n": 12382
+  },
+  "plainecommune": {
+   "what": "trees",
+   "name": "Plaine Commune",
+   "by": "Plaine Commune",
+   "page": "https://www.data.gouv.fr/datasets/les-arbres-geres-par-plaine-commune",
+   "licence": "Licence Ouverte 2.0",
+   "at": "2027-01-02",
+   "n": 50088
+  },
+  "dublin": {
+   "what": "trees",
+   "name": "Dublin",
+   "by": "Dublin City Council",
+   "page": "https://data.smartdublin.ie/dataset/tree-dcc",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 15753
+  },
+  "dunlaoghaire": {
+   "what": "trees",
+   "name": "Dún Laoghaire-Rathdown",
+   "by": "Dún Laoghaire-Rathdown County Council",
+   "page": "https://data.smartdublin.ie/dataset/trees-dlr-2019",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 16014
+  },
+  "erlangen": {
+   "what": "trees",
+   "name": "Erlangen",
+   "by": "Stadt Erlangen",
+   "page": "https://www.govdata.de/suche/daten/baumkataster7ce62",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 23250
+  },
+  "trebbin": {
+   "what": "trees",
+   "name": "Trebbin",
+   "by": "Stadt Trebbin",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-stadt-trebbin",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 6616
+  },
+  "beelitz": {
+   "what": "trees",
+   "name": "Beelitz",
+   "by": "Stadt Beelitz",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-stadt-beelitz",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 13010
+  },
+  "nuthetal": {
+   "what": "trees",
+   "name": "Nuthetal",
+   "by": "Gemeinde Nuthetal",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-gemeinde-nuthetal-wfs",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 4561
+  },
+  "lehnin": {
+   "what": "trees",
+   "name": "Kloster Lehnin",
+   "by": "Gemeinde Kloster Lehnin",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-gemeinde-kloster-lehnin",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 6776
+  },
+  "neustadtdosse": {
+   "what": "trees",
+   "name": "Neustadt (Dosse)",
+   "by": "Amt Neustadt (Dosse)",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-amt-neustadt-dosse-datensatz",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 27425
+  },
+  "beetzsee": {
+   "what": "trees",
+   "name": "Beetzseeheide",
+   "by": "Amt Beetzsee",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-amt-beetsee-gemeinde-beetzseeheide",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 4962
+  },
+  "fuerstenwalde": {
+   "what": "trees",
+   "name": "Fürstenwalde",
+   "by": "Stadt Fürstenwalde/Spree",
+   "page": "https://www.govdata.de/suche/daten/baumkataster-furstenwalde",
+   "licence": "dl-de/by-2-0",
+   "at": "2027-01-02",
+   "n": 19203
+  },
+  "saintegreve": {
+   "what": "trees",
+   "name": "Saint-Égrève",
+   "by": "Ville de Saint-Egrève",
+   "page": "https://www.data.gouv.fr/datasets/les-arbres-de-saint-egreve-1",
+   "licence": "ODbL",
+   "at": "2027-01-02",
+   "n": 2744
+  },
+  "sanjose": {
+   "what": "trees",
+   "name": "San José de Mayo",
+   "by": "Intendencia de San José",
+   "page": "https://catalogodatos.gub.uy/dataset/intendencia-san-jose-arbolado-san-jose",
+   "licence": "Licencia de Datos Abiertos – Uruguay",
+   "at": "2027-01-02",
+   "n": 12450
+  },
+  "pereira": {
+   "what": "trees",
+   "name": "Pereira",
+   "by": "Alcaldía de Pereira, Risaralda",
+   "page": "https://www.datos.gov.co/d/re2w-tnph",
+   "licence": "CC BY-SA 4.0",
+   "at": "2027-01-02",
+   "n": 45306,
+   "squares": 18,
+   "bytes": 922867
+  },
+  "turku": {
+   "what": "trees",
+   "name": "Turku",
+   "by": "Turun kaupunki (City of Turku)",
+   "page": "https://avoindata.suomi.fi/data/fi/dataset/turun-puut",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 93021
+  },
+  "strathcona": {
+   "what": "trees",
+   "name": "Strathcona County",
+   "by": "Strathcona County",
+   "page": "https://opendata-strathconacounty.hub.arcgis.com/",
+   "licence": "Open Government Licence – Strathcona County",
+   "at": "2027-01-02",
+   "n": 34408
+  },
+  "adelaide": {
+   "what": "trees",
+   "name": "Adelaide",
+   "by": "City of Adelaide",
+   "page": "https://data.sa.gov.au/data/dataset/street-trees",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 6030
+  },
+  "sanfrancisco": {
+   "what": "years",
+   "name": "San Francisco",
+   "by": "City and County of San Francisco, Office of the Assessor-Recorder",
+   "page": "https://data.sf.gov/d/wv5m-vpq2",
+   "licence": "PDDL",
+   "at": "2027-01-02",
+   "n": 147147
+  },
+  "montrealyears": {
+   "what": "years",
+   "name": "Montréal",
+   "by": "Ville de Montréal",
+   "page": "https://donnees.montreal.ca/dataset/unites-evaluation-fonciere",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 316378
+  },
+  "washington": {
+   "what": "years",
+   "name": "Washington",
+   "by": "District of Columbia, DC GIS",
+   "page": "https://opendata.dc.gov",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 121915
+  },
+  "gipuzkoa": {
+   "what": "years",
+   "name": "Gipuzkoa",
+   "by": "Gipuzkoako Foru Aldundia – Diputación Foral de Gipuzkoa",
+   "page": "https://b5m.gipuzkoa.eus/inspire/download/buildings.xml",
+   "licence": "CC BY-SA 4.0",
+   "at": "2027-01-02",
+   "n": 62574
+  },
+  "switzerland": {
+   "what": "years",
+   "name": "Switzerland",
+   "by": "Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister",
+   "page": "https://www.housing-stat.ch/de/madd/public.html",
+   "licence": "free to use with credit, also in trade",
+   "at": "2027-01-02",
+   "n": 2952593
+  },
+  "quebec": {
+   "what": "years",
+   "name": "Quebec",
+   "by": "Ministère des Affaires municipales et de l’Habitation (Québec)",
+   "page": "https://www.donneesquebec.ca/recherche/dataset/roles-d-evaluation-fonciere-du-quebec",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 2283737
+  },
+  "latvia": {
+   "what": "years",
+   "name": "Latvia",
+   "by": "Valsts zemes dienests (State Land Service of Latvia)",
+   "page": "https://data.gov.lv/dati/dataset/kadastra-informacijas-sistemas-atverti-telpiskie-dati",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 1307293
+  },
+  "bogota": {
+   "what": "years",
+   "name": "Bogotá",
+   "by": "Unidad Administrativa Especial de Catastro Distrital, Bogotá",
+   "page": "https://datosabiertos.bogota.gov.co/dataset/predios-bogota",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 840125
+  },
+  "helsinkiregion": {
+   "what": "years",
+   "name": "Espoo, Vantaa and Kauniainen",
+   "by": "Helsingin seudun ympäristöpalvelut HSY (Helsinki Region Environmental Services)",
+   "page": "https://www.hsy.fi/en/environmental-information/open-data/avoin-data---sivut/buildings-in-the-helsinki-metropolitan-area",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 102202
+  },
+  "recife": {
+   "what": "years",
+   "name": "Recife",
+   "by": "Prefeitura do Recife",
+   "page": "https://dados.recife.pe.gov.br/dataset/imposto-predial-e-territorial-urbano-iptu",
+   "licence": "ODbL",
+   "at": "2027-01-02",
+   "n": 77144
+  },
+  "fortaleza": {
+   "what": "years",
+   "name": "Fortaleza",
+   "by": "Prefeitura Municipal de Fortaleza",
+   "page": "https://dados.fortaleza.ce.gov.br/dataset/dados_abertos_iptu_cadastro_fiscal",
+   "licence": "CC BY",
+   "at": "2027-01-02",
+   "n": 361390
+  },
+  "japan": {
+   "what": "years",
+   "name": "Japan: Sapporo, Hiroshima, Kumamoto, Kitakyushu and some ninety more",
+   "by": "PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism, made ready by Pacific Spatial Solutions",
+   "page": "https://source.coop/pacificspatial/flateau",
+   "licence": "CC BY 4.0",
+   "at": "2027-01-02",
+   "n": 2869320
+  }
+ }
+}
