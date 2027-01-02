@@ -1,0 +1,28 @@
+name: Gather the lists
+on:
+  workflow_dispatch:
+  push:
+    branches: [lists]
+    paths: [lists.mjs, probe.mjs, .github/workflows/lists.yml]
+permissions:
+  contents: write
+concurrency:
+  group: gather
+  cancel-in-progress: false
+jobs:
+  lists:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Fetch this commit
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b main .
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$REPO.git"
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+      - name: Who answers this machine
+        run: node probe.mjs
