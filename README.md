@@ -1,7 +1,10 @@
-# Rooms
+# Rooms and lists
 
-Rooms, corridors, doors and stairs that people have mapped inside houses in
-[OpenStreetMap](https://www.openstreetmap.org), all over the world, gathered once a month into small files.
+Two things lie here, both gathered once a month into small files for [Open World](https://freeopenworld.github.io/OpenWorld/):
+the rooms that people have mapped inside houses in [OpenStreetMap](https://www.openstreetmap.org), all over the world, and the
+lists in which towns have written down their trees and the years of their houses, as far as no web page can ask for them itself.
+
+## Rooms
 
 [Open World](https://freeopenworld.github.io/OpenWorld/) lets its visitors walk into every house whose rooms somebody has
 mapped. It used to ask the public Overpass servers about each piece of ground a visitor came near. Those servers are run by
@@ -19,4 +22,28 @@ the run by hand: *Actions*, *Gather the rooms*, *Run workflow*.
     node --test test.mjs      # checks the reading, asks nobody
     node gather.mjs out       # asks Postpass and writes the folder `out` (some minutes, about 1 GB of memory)
 
-The data are © OpenStreetMap contributors, under the ODbL 1.0. See `LICENCE.md`.
+## Lists
+
+Wherever a town's own server lets a page ask for the trees or the houses round a spot, Open World asks it, live. Some towns have
+opened their list all the same and cannot be asked: it is handed out as one large file, its server lets no other page read it, or
+an answer takes half a minute. Those lists are fetched here, for everybody at once, on the fourth day of each month:
+
+- `https://freeopenworld.github.io/rooms/lists/index.json`: which lists there are, whose each is, its page, its licence, the day on which it was fetched
+- `https://freeopenworld.github.io/rooms/lists/<id>/index.json`: one list, and which squares it has
+- `https://freeopenworld.github.io/rooms/lists/<id>/14/<x>/<y>.json`: one square (web mercator, level 14)
+
+How the files are written stands at the top of `lists.mjs`. A list is one row there: who made it, its page, its licence, and how it
+is read. `names.mjs` knows what the trees of Japan, Taiwan and Finland are called in Latin, and `japan.py` takes the years of
+Japan's houses out of a file of six gigabytes. Only the place, the kind, the size and the year are kept: no owner, no address, no
+price. Lists of owners who have not said in so many words that anybody may use them, in trade too, have no place here.
+
+A list that gives no answer, or much less than it should, keeps the files of the last time.
+
+    node --test lists.test.mjs        # checks the reading, asks nobody
+    node lists.mjs out                # asks all of them and writes the folder `out/lists`
+    node lists.mjs out linz,plzen     # asks these two; the others are taken over from the folder `was`
+
+If you are the owner of one of these lists and would rather not see it here, write to the address in
+[Open World's imprint](https://freeopenworld.github.io/OpenWorld/privacy.html), and it goes.
+
+The rooms are © OpenStreetMap contributors, under the ODbL 1.0. Each list stands under the licence of its owner. See `LICENCE.md`.

@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [gather.mjs, test.mjs, .github/workflows/gather.yml]
+    paths: [gather.mjs, test.mjs]
 permissions:
   contents: write
 concurrency:
@@ -49,6 +49,8 @@ jobs:
           node --max-old-space-size=6000 gather.mjs out
           cp LICENCE.md out/
           cp page.html out/index.html
+          # the lists of trees and houses (lists.yml) lie on the same branch: they stay as they are
+          if git fetch -q --depth 1 origin files && git cat-file -e FETCH_HEAD:lists/index.json 2>/dev/null; then git archive FETCH_HEAD lists | tar x -C out; fi
           du -sh out
           find out -type f | wc -l
       - name: Put the files up
